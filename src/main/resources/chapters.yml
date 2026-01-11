@@ -1,0 +1,82 @@
+# ========================================
+#       Story Chapters Configuration
+# ========================================
+# Define story progression chapters
+# Each chapter controls available tokens, features, and objectives
+
+chapters:
+  chapter1:
+    name: "The Awakening"
+    description: "Players begin their journey, discovering the first Hero Tokens"
+    
+    objectives:
+      - "Survive for 24 hours"
+      - "Obtain your first Hero Token"
+      - "Reach 5 PvP kills"
+    
+    # Which tokens are available in this chapter (empty list = all tokens)
+    available-tokens:
+      - "gojo"
+      - "naruto"
+      - "luffy"
+    
+    # Features enabled in this chapter
+    revives-enabled: true
+    token-stealing-enabled: false
+    
+    # Requirements to unlock this chapter (optional)
+    unlock-requirements: {}
+  
+  chapter2:
+    name: "Rising Conflict"
+    description: "The stakes rise as token stealing becomes possible"
+    
+    objectives:
+      - "Unlock Tier 2 abilities"
+      - "Survive with your token for 48 hours"
+      - "Complete the Chapter 2 quest"
+    
+    available-tokens:
+      - "gojo"
+      - "naruto"
+      - "sukuna"
+      - "goku"
+      - "luffy"
+    
+    revives-enabled: true
+    token-stealing-enabled: true  # PvP becomes high-stakes!
+    
+    unlock-requirements:
+      admin-only: "true"
+  
+  chapter3:
+    name: "The Final War"
+    description: "All tokens unlocked, maximum difficulty"
+    
+    objectives:
+      - "Unlock Tier 3 abilities"
+      - "Defeat the final boss"
+      - "Survive until the end"
+    
+    available-tokens: []  # Empty = all tokens available
+    
+    revives-enabled: true
+    token-stealing-enabled: true
+    
+    unlock-requirements:
+      admin-only: "true"
+  
+  peaceful:
+    name: "Peaceful Training"
+    description: "A safe chapter for practicing abilities"
+    
+    objectives:
+      - "Train with your abilities"
+      - "Experiment with different tokens"
+    
+    available-tokens: []  # All tokens available
+    
+    revives-enabled: true
+    token-stealing-enabled: false  # No stealing in peaceful mode
+    
+    unlock-requirements: {}

@@ -1,0 +1,128 @@
+# ========================================
+#       HeroSteal Plugin Configuration
+# ========================================
+
+# Messages configuration
+messages:
+  prefix: "§d§lHeroSteal §8» §7"
+  no-permission: "§cYou don't have permission!"
+  only-players: "§cOnly players can use this!"
+  reload-success: "§aConfig reloaded successfully!"
+  already-active: "§cYou already have an active challenge!"
+  challenge-start: "§a§lShifting Hero Challenge Started!"
+  challenge-end: "§a§l✦ The Shifting Hero Challenge has ended!"
+  challenge-end-title: "§c§lCHALLENGE COMPLETE"
+  challenge-end-subtitle: "§eAll abilities reset"
+  ability-unlock: "§6§lNEW ABILITY UNLOCK"
+  ability-subtitle: "§eCharacter: %character% | Ability: %ability%"
+  skin-transform: "§aYour appearance has transformed!"
+  ability-warning: "§c§l[!] Ability Acquired... but the shadows have followed you!"
+  cooldown: "§cCooldown: %time%s remaining!"
+
+# General settings (for early-game random ability system)
+settings:
+  # Duration of each cycle in minutes (default: 5)
+  cycle-duration-minutes: 5
+
+  # Total number of cycles (default: 3)
+  total-cycles: 3
+
+  # BossBar Settings
+  bossbar:
+    title: "§d§lHeroSteal: %player% §7- §eNext Ability: %time%"
+    color: "PURPLE" # options: BLUE, GREEN, PINK, PURPLE, RED, WHITE, YELLOW
+    style: "SOLID"  # options: SOLID, SEGMENTED_6, SEGMENTED_10, SEGMENTED_12, SEGMENTED_20
+
+# ========================================
+#           ANIME SMP SYSTEMS
+# ========================================
+
+# Life System Configuration
+life-system:
+  starting-lives: 10
+  soul-lock-mode: "SPECTATOR"  # SPECTATOR or ADVENTURE
+  broadcast-soul-lock: true
+  
+  display:
+    action-bar: true
+    scoreboard: true
+    format: "§c❤ Lives: %lives%"
+    scoreboard-title: "§d§lAnime SMP"
+  
+  messages:
+    soul-lock-title: "§c§lSOUL LOCKED"
+    soul-lock-subtitle: "§7You have no lives remaining"
+    soul-lock: "§c§l[!] You have been SOUL LOCKED! You need another player to revive you."
+    soul-lock-broadcast: "§c%player% has been SOUL LOCKED!"
+    revive-title: "§a§lREVIVED"
+    revive-subtitle: "§eYou have been given another chance"
+    revived: "§a§l[!] You have been REVIVED! You now have %lives% lives."
+    life-lost: "§c§l[!] You lost a life! Lives remaining: %lives%"
+
+# Token System Configuration
+token-system:
+  stealing:
+    enabled: false  # Can be overridden per-chapter in chapters.yml
+  
+  messages:
+    token-obtained-title: "§6§lNEW TOKEN OBTAINED"
+    token-obtained-subtitle: "§e%token%"
+    token-obtained: "§a§l[!] You obtained the %token% token!"
+    token-activated-title: "§d§lTOKEN ACTIVATED"
+    token-activated-subtitle: "§e%token%"
+    token-activated: "§a§l[!] %token% token activated!"
+    skin-changed: "§aYour appearance has transformed!"
+    token-stolen: "§c§l[!] Your %token% token was stolen!"
+    token-steal-success: "§a§l[!] You stole the %token% token!"
+
+# Ability Progression System
+ability-progression:
+  # Requirements for tier unlocks
+  tier-2-kills: 10
+  tier-2-survival-time: 3600  # in seconds (1 hour)
+  tier-3-kills: 25
+  tier-3-survival-time: 7200  # in seconds (2 hours)
+  
+  messages:
+    tier-unlock-title: "§6§lTIER %tier% UNLOCKED"
+    tier-unlock-subtitle: "§eTier %tier% Abilities"
+    tier-unlocked: "§a§l[!] You unlocked Tier %tier% abilities!"
+    cooldown: "§cCooldown: %time%s remaining!"
+
+# Story System Configuration
+story-system:
+  messages:
+    chapter-change-title: "§6§lNEW CHAPTER: %chapter%"
+    chapter-change-subtitle: "§e%description%"
+    chapter-change-broadcast: "§a§l[!] The story has progressed to: %chapter%"
+
+# Player Join Experience
+player-join:
+  welcome-title: "§d§lWelcome to Anime SMP"
+  welcome-subtitle: "§eYour story begins now"
+  lives-reminder: "§7You have §c%lives% lives §7remaining."
+  soul-locked-reminder: "§c§lYou are SOUL LOCKED. Find someone to revive you!"
+  token-reminder: "§7Active token: §e%token%"
+  
+  # First-join spin wheel
+  spin-wheel:
+    enabled: true  # Set to false to disable the spin wheel on first join
+    auto-activate: false  # If true, automatically activates the token after winning it
+
+# Storage Configuration
+storage:
+  backup-interval-minutes: 60  # Auto-backup interval (0 to disable)
+
+# Revive Book Recipe
+revive-book:
+  enabled: true
+  recipe:
+    shape:
+      - "NTN"
+      - "TBT"
+      - "NTN"
+    ingredients:
+      N: "NETHERITE_INGOT"
+      T: "TOTEM_OF_UNDYING"
+      B: "NETHER_STAR"
+  lives-restored: 1

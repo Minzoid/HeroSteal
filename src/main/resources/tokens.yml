@@ -1,0 +1,208 @@
+# ========================================
+#       Hero Tokens Configuration
+# ========================================
+# Define all available Hero Tokens (anime characters)
+# Each token grants abilities, passive effects, and skin changes
+
+tokens:
+  gojo:
+    name: "Gojo Satoru"
+    skin-url: "https://s.namemc.com/i/cc4cd85a09efdd5b.png"
+    tradeable: true
+    rarity: "legendary"
+    model-data: 1001
+    obtainment-methods:
+      - "pvp"
+      - "boss"
+      - "admin"
+    
+    # Passive effects applied when token is active
+    passive-effects:
+      potion-effects:
+        - "speed:2:6000"  # Infinite Void speed
+      max-health: 20.0
+      attack-damage: 1.0
+      movement-speed: 0.12
+    
+    # Abilities for this token (tiered system)
+    abilities:
+      domain_expansion:
+        name: "Domain Expansion: Infinite Void"
+        description: "Trap enemies in your domain"
+        tier: 1
+        cooldown: 60
+        type: "DOMAIN_EXPANSION"
+      
+      limitless:
+        name: "Limitless"
+        description: "Advanced spatial manipulation"
+        tier: 2
+        cooldown: 45
+        type: "CUSTOM"
+      
+      hollow_purple:
+        name: "Hollow Purple"
+        description: "Devastating energy blast"
+        tier: 3
+        cooldown: 90
+        type: "CUSTOM"
+
+  naruto:
+    name: "Naruto Uzumaki"
+    skin-url: "https://s.namemc.com/i/aca889bb5d64d399.png"
+    tradeable: true
+    rarity: "epic"
+    model-data: 1002
+    obtainment-methods:
+      - "pvp"
+      - "quest"
+      - "admin"
+    
+    passive-effects:
+      potion-effects:
+        - "regeneration:0:6000"  # Nine-Tails healing
+      max-health: 22.0
+      attack-damage: 1.0
+      movement-speed: 0.11
+    
+    abilities:
+      rasengan:
+        name: "Rasengan"
+        description: "Fire powerful wind charges"
+        tier: 1
+        cooldown: 10
+        type: "RASENGAN"
+      
+      shadow_clones:
+        name: "Shadow Clone Jutsu"
+        description: "Create shadow clones to aid in battle"
+        tier: 2
+        cooldown: 30
+        type: "CUSTOM"
+      
+      sage_mode:
+        name: "Sage Mode"
+        description: "Massive power boost"
+        tier: 3
+        cooldown: 120
+        type: "CUSTOM"
+
+  sukuna:
+    name: "Sukuna Ryomen"
+    skin-url: "https://s.namemc.com/i/9fe0a0acbe645af7.png"
+    tradeable: true
+    rarity: "legendary"
+    model-data: 1003
+    obtainment-methods:
+      - "pvp"
+      - "boss"
+      - "admin"
+    
+    passive-effects:
+      potion-effects:
+        - "strength:1:6000"  # Cursed energy strength
+      max-health: 26.0
+      attack-damage: 1.0
+      movement-speed: 0.11
+    
+    abilities:
+      cleave:
+        name: "Cleave"
+        description: "Slash enemies with cursed energy"
+        tier: 1
+        cooldown: 15
+        type: "CUSTOM"
+      
+      dismantle:
+        name: "Dismantle"
+        description: "Rapid slashing attacks"
+        tier: 2
+        cooldown: 20
+        type: "CUSTOM"
+      
+      malevolent_shrine:
+        name: "Malevolent Shrine"
+        description: "Devastating domain expansion"
+        tier: 3
+        cooldown: 90
+        type: "DOMAIN_EXPANSION"
+
+  goku:
+    name: "Goku"
+    skin-url: "https://s.namemc.com/i/884a6256f4b506ea.png"
+    tradeable: true
+    rarity: "legendary"
+    model-data: 1004
+    obtainment-methods:
+      - "pvp"
+      - "boss"
+      - "admin"
+    
+    passive-effects:
+      potion-effects:
+        - "fire_resistance:0:6000"  # Saiyan heat resistance
+      max-health: 24.0
+      attack-damage: 1.0
+      movement-speed: 0.11
+    
+    abilities:
+      kamehameha:
+        name: "Kamehameha"
+        description: "Fire a powerful energy blast"
+        tier: 1
+        cooldown: 10
+        type: "KAMEHAMEHA"
+      
+      instant_transmission:
+        name: "Instant Transmission"
+        description: "Teleport to nearby locations"
+        tier: 2
+        cooldown: 20
+        type: "CUSTOM"
+      
+      ultra_instinct:
+        name: "Ultra Instinct"
+        description: "Godly power and speed"
+        tier: 3
+        cooldown: 180
+        type: "CUSTOM"
+
+  luffy:
+    name: "Monkey D. Luffy"
+    skin-url: "https://s.namemc.com/i/abf2457d9a17f4d0.png"
+    tradeable: true
+    rarity: "epic"
+    model-data: 1005
+    obtainment-methods:
+      - "pvp"
+      - "quest"
+      - "admin"
+    
+    passive-effects:
+      potion-effects:
+        - "jump_boost:1:6000"  # Rubber body elasticity
+      max-health: 22.0
+      attack-damage: 1.0
+      movement-speed: 0.11
+    
+    abilities:
+      gum_gum_pistol:
+        name: "Gum-Gum Pistol"
+        description: "Stretchy punch attack"
+        tier: 1
+        cooldown: 8
+        type: "CUSTOM"
+      
+      gear_second:
+        name: "Gear Second"
+        description: "Massive speed boost"
+        tier: 2
+        cooldown: 45
+        type: "CUSTOM"
+      
+      gear_fifth:
+        name: "Gear Fifth"
+        description: "Awakened Sun God Nika form"
+        tier: 3
+        cooldown: 120
+        type: "CUSTOM"

@@ -1,0 +1,13 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "item/nether_star"
+  },
+  "overrides": [
+    { "predicate": { "custom_model_data": 1001 }, "model": "item/gojo_token" },
+    { "predicate": { "custom_model_data": 1002 }, "model": "item/naruto_token" },
+    { "predicate": { "custom_model_data": 1003 }, "model": "item/sukuna_token" },
+    { "predicate": { "custom_model_data": 1004 }, "model": "item/goku_token" },
+    { "predicate": { "custom_model_data": 1005 }, "model": "item/luffy_token" }
+  ]
+}

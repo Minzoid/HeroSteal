@@ -1,0 +1,17 @@
+name: HeroSteal
+version: '2.0-SNAPSHOT'
+main: org.aero.heroSteal.HeroSteal
+api-version: '1.21'
+description: 'Anime SMP Plugin - Life system, Hero Tokens, and story progression'
+depend: [SkinsRestorer]
+commands:
+  herosteal:
+    description: Anime SMP commands
+    usage: /herosteal [lives|token|abilities|ability|admin|reload]
+permissions:
+  herosteal.admin:
+    description: Access to admin commands
+    default: op
+  herosteal.admin.reload:
+    description: Reload plugin configuration
+    default: op
