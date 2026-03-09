@@ -10,31 +10,37 @@ chapters:
     description: "Players begin their journey, discovering the first Hero Tokens"
     
     objectives:
-      - "Survive for 24 hours"
       - "Obtain your first Hero Token"
       - "Reach 5 PvP kills"
     
-    # Which tokens are available in this chapter (empty list = all tokens)
     available-tokens:
       - "gojo"
       - "naruto"
       - "luffy"
     
-    # Features enabled in this chapter
     revives-enabled: true
     token-stealing-enabled: false
     
-    # Requirements to unlock this chapter (optional)
+    # --- New Full Chapter System Fields ---
+    unlocked-ability-tiers: 1
+    broadcast-messages:
+      - "&e&l[STORY] &fThe world feels different... a new power is awakening."
+      - "&e&l[STORY] &fHero Tokens have begun appearing in the world."
+    world-events:
+      - "TIME_DAY"
+    base-rewards:
+      - "give %player% apple 5"
+    boss-raid: "" # No raid in chapter 1
+    
     unlock-requirements: {}
   
   chapter2:
     name: "Rising Conflict"
-    description: "The stakes rise as token stealing becomes possible"
+    description: "The stakes rise as Tier 2 abilities and raids begin."
     
     objectives:
       - "Unlock Tier 2 abilities"
-      - "Survive with your token for 48 hours"
-      - "Complete the Chapter 2 quest"
+      - "Defeat the Chapter Boss"
     
     available-tokens:
       - "gojo"
@@ -44,39 +50,20 @@ chapters:
       - "luffy"
     
     revives-enabled: true
-    token-stealing-enabled: true  # PvP becomes high-stakes!
-    
-    unlock-requirements:
-      admin-only: "true"
-  
-  chapter3:
-    name: "The Final War"
-    description: "All tokens unlocked, maximum difficulty"
-    
-    objectives:
-      - "Unlock Tier 3 abilities"
-      - "Defeat the final boss"
-      - "Survive until the end"
-    
-    available-tokens: []  # Empty = all tokens available
-    
-    revives-enabled: true
     token-stealing-enabled: true
     
+    # --- New Full Chapter System Fields ---
+    unlocked-ability-tiers: 2
+    broadcast-messages:
+      - "&c&l[STORY] &fThe conflict intensifies!"
+      - "&c&l[STORY] &fThe King of Curses, Ryomen Sukuna, is approaching..."
+    world-events:
+      - "STORM"
+      - "TIME_NIGHT"
+    base-rewards:
+      - "give %player% gold_ingot 3"
+    boss-raid: "Sukuna_Boss"
+    
     unlock-requirements:
       admin-only: "true"
-  
-  peaceful:
-    name: "Peaceful Training"
-    description: "A safe chapter for practicing abilities"
-    
-    objectives:
-      - "Train with your abilities"
-      - "Experiment with different tokens"
-    
-    available-tokens: []  # All tokens available
-    
-    revives-enabled: true
-    token-stealing-enabled: false  # No stealing in peaceful mode
-    
-    unlock-requirements: {}
+

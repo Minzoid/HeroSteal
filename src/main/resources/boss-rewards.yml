@@ -1,0 +1,23 @@
+# Example custom boss drops configuration
+
+raids:
+  Sukuna_Boss:
+    display-name: "Ryomen Sukuna"
+    location:
+      world: "world"
+      x: 100
+      y: 70
+      z: 100
+
+boss-drops:
+  Sukuna_Boss:
+    tokens:
+      - "sukuna"
+    commands:
+      - "herosteal admin giveLives %player% 3"
+      - "give %player% diamond 5"
+  Gojo_Boss:
+    tokens:
+      - "gojo"
+    commands:
+      - "herosteal admin giveLives %player% 3"

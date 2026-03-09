@@ -1,0 +1,31 @@
+dungeons:
+  solo_level_1:
+    name: "Goblin Cave"
+    required-chapter: "chapter1"
+    arena-location:
+      world: "world"
+      x: 1000
+      y: 60
+      z: 1000
+      yaw: 0.0
+      pitch: 0.0
+    exit-location:
+      world: "world"
+      x: 0
+      y: 64
+      z: 0
+      yaw: 0.0
+      pitch: 0.0
+    boss-id: "Hobgoblin"
+    rewards:
+      - "herosteal admin giveLives %player% 1"
+      - "give %player% iron_ingot 10"
+    waves:
+      1:
+        mob: "GoblinMob"
+        amount: 3
+        delay: 5
+      2:
+        mob: "GoblinMob"
+        amount: 5
+        delay: 10

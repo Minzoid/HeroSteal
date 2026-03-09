@@ -1,5 +1,12 @@
 package org.aero.heroSteal.manager;
 
+import java.io.File;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
 import org.aero.heroSteal.HeroSteal;
 import org.aero.heroSteal.model.Chapter;
 import org.bukkit.Bukkit;
@@ -7,9 +14,6 @@ import org.bukkit.Sound;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.configuration.file.YamlConfiguration;
-
-import java.io.File;
-import java.util.*;
 
 /**
  * Manages story chapters and progression
@@ -80,6 +84,12 @@ public class StoryManager {
         boolean revivesEnabled = section.getBoolean("revives-enabled", true);
         boolean tokenStealingEnabled = section.getBoolean("token-stealing-enabled", false);
 
+        int unlockedAbilityTiers = section.getInt("unlocked-ability-tiers", 1);
+        List<String> broadcastMessages = section.getStringList("broadcast-messages");
+        List<String> worldEvents = section.getStringList("world-events");
+        List<String> baseRewards = section.getStringList("base-rewards");
+        String bossRaid = section.getString("boss-raid", null);
+
         // Load unlock requirements
         Map<String, String> unlockRequirements = new HashMap<>();
         if (section.contains("unlock-requirements")) {
@@ -90,7 +100,8 @@ public class StoryManager {
         }
 
         return new Chapter(id, name, description, objectives, availableTokens,
-                revivesEnabled, tokenStealingEnabled, unlockRequirements);
+                revivesEnabled, tokenStealingEnabled, unlockRequirements,
+                unlockedAbilityTiers, broadcastMessages, worldEvents, baseRewards, bossRaid);
     }
 
     /**
@@ -128,6 +139,69 @@ public class StoryManager {
 
         // Broadcast chapter change
         announceChapterChange(newChapter);
+
+        // Broadcast story messages sequentially
+        if (!newChapter.getBroadcastMessages().isEmpty()) {
+            new org.bukkit.scheduler.BukkitRunnable() {
+                int index = 0;
+
+                @Override
+                public void run() {
+                    if (index >= newChapter.getBroadcastMessages().size()) {
+                        this.cancel();
+                        return;
+                    }
+                    Bukkit.broadcastMessage(org.bukkit.ChatColor.translateAlternateColorCodes('&', newChapter.getBroadcastMessages().get(index)));
+                    index++;
+                }
+            }.runTaskTimer(plugin, 40L, 80L); // Start after 2s, 4s interval
+        }
+
+        // Trigger world events
+        if (!newChapter.getWorldEvents().isEmpty()) {
+            for (String event : newChapter.getWorldEvents()) {
+                switch (event.toUpperCase()) {
+                    case "TIME_NIGHT":
+                        Bukkit.getWorlds().forEach(w -> w.setTime(18000));
+                        break;
+                    case "TIME_DAY":
+                        Bukkit.getWorlds().forEach(w -> w.setTime(1000));
+                        break;
+                    case "STORM":
+                        Bukkit.getWorlds().forEach(w -> {
+                            w.setStorm(true);
+                            w.setWeatherDuration(6000);
+                        });
+                        break;
+                    case "THUNDER":
+                        Bukkit.getWorlds().forEach(w -> {
+                            w.setStorm(true);
+                            w.setThundering(true);
+                        });
+                        break;
+                }
+            }
+        }
+
+        // Give base rewards
+        if (!newChapter.getBaseRewards().isEmpty()) {
+            for (String rewardCmd : newChapter.getBaseRewards()) {
+                Bukkit.getOnlinePlayers().forEach(player -> {
+                    String cmd = rewardCmd.replace("%player%", player.getName());
+                    Bukkit.dispatchCommand(Bukkit.getConsoleSender(), cmd);
+                });
+            }
+        }
+
+        // Trigger boss raid if available
+        if (newChapter.getBossRaid() != null && !newChapter.getBossRaid().isEmpty()) {
+            // Hook into BossManager
+            if (plugin.getBossManager() != null) {
+                plugin.getBossManager().spawnChapterBossRaid(newChapter.getBossRaid());
+            } else {
+                plugin.getLogger().warning("BossManager is not initialized, cannot spawn raid: " + newChapter.getBossRaid());
+            }
+        }
 
         return true;
     }

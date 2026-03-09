@@ -4,15 +4,20 @@ import org.aero.heroSteal.gui.SpinWheelGUI;
 import org.aero.heroSteal.listener.PlayerDeathListener;
 import org.aero.heroSteal.listener.PlayerJoinListener;
 import org.aero.heroSteal.listener.TokenInteractListener;
-import org.aero.heroSteal.manager.*;
+import org.aero.heroSteal.manager.AbilityManager;
+import org.aero.heroSteal.manager.BossManager;
+import org.aero.heroSteal.manager.DataManager;
+import org.aero.heroSteal.manager.DungeonManager;
+import org.aero.heroSteal.manager.LifeManager;
+import org.aero.heroSteal.manager.SkinManager;
+import org.aero.heroSteal.manager.StoryManager;
+import org.aero.heroSteal.manager.TokenManager;
 import org.bukkit.Bukkit;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.scheduler.BukkitRunnable;
-
-import java.util.UUID;
 
 public class HeroSteal extends JavaPlugin {
 
@@ -23,6 +28,8 @@ public class HeroSteal extends JavaPlugin {
     private TokenManager tokenManager;
     private AbilityManager abilityManager;
     private StoryManager storyManager;
+    private BossManager bossManager;
+    private DungeonManager dungeonManager;
     private SpinWheelGUI spinWheelGUI;
 
     @Override
@@ -42,6 +49,8 @@ public class HeroSteal extends JavaPlugin {
         tokenManager = new TokenManager(this, dataManager, skinManager);
         abilityManager = new AbilityManager(this, dataManager, tokenManager);
         storyManager = new StoryManager(this, dataManager);
+        bossManager = new BossManager(this);
+        dungeonManager = new DungeonManager(this);
 
         // Initialize GUI
         spinWheelGUI = new SpinWheelGUI(this, tokenManager);
@@ -146,6 +155,12 @@ public class HeroSteal extends JavaPlugin {
             reloadConfig();
             tokenManager.loadTokens();
             storyManager.loadChapters();
+            if (bossManager != null) {
+                bossManager.reloadBossConfig();
+            }
+            if (dungeonManager != null) {
+                dungeonManager.loadDungeons();
+            }
             sender.sendMessage("§a✓ Configuration reloaded!");
             return true;
         }
@@ -214,6 +229,22 @@ public class HeroSteal extends JavaPlugin {
             return handleTokenCommand((Player) sender, args);
         }
 
+        // /herosteal dungeon <subcommand>
+        if (subCommand.equals("dungeon")) {
+            if (!(sender instanceof Player)) {
+                sender.sendMessage("§cOnly players can use dungeons!");
+                return true;
+            }
+
+            if (args.length < 3 || !args[1].equalsIgnoreCase("enter")) {
+                sender.sendMessage("§cUsage: /herosteal dungeon enter <dungeon_id>");
+                return true;
+            }
+
+            dungeonManager.enterDungeon((Player) sender, args[2]);
+            return true;
+        }
+
         // /herosteal admin <subcommand>
         if (subCommand.equals("admin")) {
             if (!sender.hasPermission("herosteal.admin")) {
@@ -275,7 +306,6 @@ public class HeroSteal extends JavaPlugin {
          * return true;
          * }
          */
-
         // /herosteal token withdraw
         if (tokenSubCmd.equals("withdraw")) {
             tokenManager.withdrawActiveToken(player);
@@ -456,5 +486,13 @@ public class HeroSteal extends JavaPlugin {
 
     public SkinManager getSkinManager() {
         return skinManager;
+    }
+
+    public BossManager getBossManager() {
+        return bossManager;
+    }
+
+    public DungeonManager getDungeonManager() {
+        return dungeonManager;
     }
 }

@@ -1,18 +1,23 @@
 package org.aero.heroSteal.ability.gojo;
 
-import org.aero.heroSteal.HeroSteal;
 import org.aero.heroSteal.HeroCharacter.AbilityType;
+import org.aero.heroSteal.HeroSteal;
 import org.aero.heroSteal.ability.HeroAbility;
-import org.bukkit.*;
-import org.bukkit.entity.*;
+import org.bukkit.Color;
+import org.bukkit.Location;
+import org.bukkit.Particle;
+import org.bukkit.Sound;
+import org.bukkit.entity.Entity;
+import org.bukkit.entity.LivingEntity;
+import org.bukkit.entity.Player;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.bukkit.util.Vector;
 
 /**
- * Gojo's Domain Expansion: Infinite Void
- * Freezes and blinds all enemies within 15-block radius for 10 seconds
+ * Gojo's Domain Expansion: Infinite Void Freezes and blinds all enemies within
+ * 15-block radius for 10 seconds
  */
 public class DomainExpansionAbility implements HeroAbility {
 

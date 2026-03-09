@@ -1,15 +1,20 @@
 package org.aero.heroSteal.manager;
 
-import org.aero.heroSteal.HeroSteal;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
+
 import org.aero.heroSteal.HeroCharacter;
+import org.aero.heroSteal.HeroSteal;
+import org.aero.heroSteal.model.Chapter;
 import org.aero.heroSteal.model.HeroToken;
 import org.aero.heroSteal.model.HeroToken.TokenAbility;
 import org.aero.heroSteal.model.PlayerData;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
-
-import java.util.*;
-import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * Manages abilities - tiers, progression, cooldowns, and execution
@@ -46,9 +51,9 @@ public class AbilityManager {
         this.tier3KillRequirement = plugin.getConfig().getInt("ability-progression.tier-3-kills", 25);
         this.tier3SurvivalRequirement = plugin.getConfig().getInt("ability-progression.tier-3-survival-time", 7200);
 
-        plugin.getLogger().info("AbilityManager initialized with tier requirements: " +
-                "T2(" + tier2KillRequirement + " kills, " + tier2SurvivalRequirement + "s), " +
-                "T3(" + tier3KillRequirement + " kills, " + tier3SurvivalRequirement + "s)");
+        plugin.getLogger().info("AbilityManager initialized with tier requirements: "
+                + "T2(" + tier2KillRequirement + " kills, " + tier2SurvivalRequirement + "s), "
+                + "T3(" + tier3KillRequirement + " kills, " + tier3SurvivalRequirement + "s)");
     }
 
     /**
@@ -116,8 +121,9 @@ public class AbilityManager {
 
         // 3. Execute logic
         HeroToken token = tokenManager.getToken(tokenId);
-        if (token == null)
+        if (token == null) {
             return;
+        }
 
         boolean success = executeAbilityByType(player, ability, token);
 
@@ -217,8 +223,8 @@ public class AbilityManager {
         PlayerData.AbilityProgress progress = data.getAbilityProgressForToken(tokenId);
 
         // Check if should unlock tier 3
-        if (progress.getKillsWhileActive() >= tier3KillRequirement &&
-                progress.getSurvivalTime() >= tier3SurvivalRequirement) {
+        if (progress.getKillsWhileActive() >= tier3KillRequirement
+                && progress.getSurvivalTime() >= tier3SurvivalRequirement) {
             if (progress.getTier() < 3) {
                 progress.setTier(3);
                 dataManager.savePlayerData(uuid, data);
@@ -232,8 +238,8 @@ public class AbilityManager {
         }
 
         // Check if should unlock tier 2
-        if (progress.getKillsWhileActive() >= tier2KillRequirement &&
-                progress.getSurvivalTime() >= tier2SurvivalRequirement) {
+        if (progress.getKillsWhileActive() >= tier2KillRequirement
+                && progress.getSurvivalTime() >= tier2SurvivalRequirement) {
             if (progress.getTier() < 2) {
                 progress.setTier(2);
                 dataManager.savePlayerData(uuid, data);
@@ -246,7 +252,18 @@ public class AbilityManager {
             return 2;
         }
 
-        return progress.getTier();
+        int tier = progress.getTier();
+
+        // Clamp tier to Chapter limit
+        Chapter currentChapter = plugin.getStoryManager().getCurrentChapter();
+        if (currentChapter != null) {
+            int maxTier = currentChapter.getUnlockedAbilityTiers();
+            if (tier > maxTier) {
+                return maxTier;
+            }
+        }
+
+        return tier;
     }
 
     /**
