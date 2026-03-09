@@ -21,6 +21,9 @@ messages:
 
 # General settings (for early-game random ability system)
 settings:
+  # Name of the server (used in welcome messages and books)
+  server-name: "Anime SMP"
+
   # Duration of each cycle in minutes (default: 5)
   cycle-duration-minutes: 5
 
@@ -98,7 +101,7 @@ story-system:
 
 # Player Join Experience
 player-join:
-  welcome-title: "§d§lWelcome to Anime SMP"
+  welcome-title: "§d§lWelcome to %server_name%"
   welcome-subtitle: "§eYour story begins now"
   lives-reminder: "§7You have §c%lives% lives §7remaining."
   soul-locked-reminder: "§c§lYou are SOUL LOCKED. Find someone to revive you!"

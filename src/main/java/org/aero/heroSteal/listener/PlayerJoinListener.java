@@ -52,8 +52,12 @@ public class PlayerJoinListener implements Listener {
         }
 
         // Welcome titles
-        String title = plugin.getConfig().getString("player-join.welcome-title", "§d§lWelcome");
-        String subtitle = plugin.getConfig().getString("player-join.welcome-subtitle", "§eAnime SMP");
+        // Welcome titles
+        String serverName = plugin.getConfig().getString("settings.server-name", "Anime SMP");
+        String title = plugin.getConfig().getString("player-join.welcome-title", "§d§lWelcome")
+                .replace("%server_name%", serverName);
+        String subtitle = plugin.getConfig().getString("player-join.welcome-subtitle", "§e" + serverName)
+                .replace("%server_name%", serverName);
         player.sendTitle(title, subtitle, 10, 70, 20);
 
         // Check lives
@@ -112,13 +116,14 @@ public class PlayerJoinListener implements Listener {
         // Messages
         player.sendMessage("");
         player.sendMessage("§8§m                                                    ");
-        player.sendMessage("§d§l⚔ WELCOME TO ANIME SMP ⚔");
+        String serverName = plugin.getConfig().getString("settings.server-name", "HeroSteal SMP");
+        player.sendMessage("§d§l⚔ WELCOME TO " + serverName.toUpperCase() + " ⚔");
         player.sendMessage("");
         player.sendMessage("§7You have been granted §c10 lives§7.");
         player.sendMessage("§7When you lose all lives, you will be §csoul-locked§7.");
         player.sendMessage("§7Obtain §eHero Tokens§7 to unlock anime powers!");
         player.sendMessage("");
-        player.sendMessage("§7Check your inventory for the §6Lore Book§7 to learn more!");
+        player.sendMessage("§7Check your inventory for the §6Lore Book§7 to learn more about the game!");
         player.sendMessage("§8§m                                                    ");
         player.sendMessage("");
     }
@@ -155,15 +160,16 @@ public class PlayerJoinListener implements Listener {
         BookMeta meta = (BookMeta) book.getItemMeta();
 
         if (meta != null) {
-            meta.setTitle(ChatColor.GOLD + "Anime SMP Guide");
+            String serverName = plugin.getConfig().getString("settings.server-name", "Anime SMP");
+            meta.setTitle(ChatColor.GOLD + serverName + " Guide");
             meta.setAuthor(ChatColor.DARK_PURPLE + "The Server");
 
             // Page 1: Welcome
             meta.addPage(
                     "§8§l┌─────────┐\n" +
-                            "§d§lAnime SMP\n" +
+                            "§d§l" + serverName + "\n" +
                             "§8§l└─────────┘\n\n" +
-                            "§0Welcome to the Anime SMP!\n\n" +
+                            "§0Welcome to the HeroSteal SMP!\n\n" +
                             "§0In this world, you can wield the powers of legendary anime characters.\n\n" +
                             "§0You start with §c10 Lives§0.\n" +
                             "§0If you lose them all, you become §4Soul Locked§0.");
@@ -230,6 +236,7 @@ public class PlayerJoinListener implements Listener {
         }
 
         player.getInventory().addItem(book);
-        player.sendMessage("§a§l[!] §7You received the §6Anime SMP Guide§7!");
+        String serverName = plugin.getConfig().getString("settings.server-name", "Anime SMP");
+        player.sendMessage("§a§l[!] §7You received the §6" + serverName + " Guide§7!");
     }
 }
